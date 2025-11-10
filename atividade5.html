@@ -1,0 +1,96 @@
+Atividade 05
+<h1><br> fernando </br></h1>
+Questão 01
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Verificação de Desconto</title>
+</head>
+<body>
+  <h2>Verificar Desconto</h2>
+  <form id="formDesconto">
+    <label>
+      <input type="checkbox" id="produtoDesconto">
+      Produto está com desconto
+    </label><br><br>
+
+    <label>
+      <input type="checkbox" id="clienteCupom">
+      Cliente possui cupom válido
+    </label><br><br>
+
+    <button type="submit">Verificar</button>
+  </form>
+
+  <div id="resultado"></div>
+
+  <script>
+    document.getElementById("formDesconto").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // Declaração das variáveis booleanas
+      let produtoComDesconto = document.getElementById("produtoDesconto").checked;
+      let clienteTemCupom = document.getElementById("clienteCupom").checked;
+
+      // Verificação com operador lógico OU
+      let descontoAplicado = produtoComDesconto || clienteTemCupom;
+
+      // Exibição no console
+      console.log("Desconto aplicado: " + descontoAplicado);
+
+      // Exibição na página
+      document.getElementById("resultado").innerHTML = `
+        <p><strong>Desconto aplicado:</strong> ${descontoAplicado}</p>
+      `;
+    });
+  </script>
+</body>
+</html>
+Questão 02
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Autorização de Compra</title>
+</head>
+<body>
+  <h2>Verificar Autorização de Compra</h2>
+  <form id="formCompra">
+    <label>
+      <input type="checkbox" id="saldoSuficiente">
+      Cliente tem saldo suficiente
+    </label><br><br>
+
+    <label>
+      <input type="checkbox" id="contaVerificada">
+      Conta está verificada
+    </label><br><br>
+
+    <button type="submit">Verificar</button>
+  </form>
+
+  <div id="resultado"></div>
+
+  <script>
+    document.getElementById("formCompra").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // Declaração das variáveis booleanas
+      let saldoSuficiente = document.getElementById("saldoSuficiente").checked;
+      let contaVerificada = document.getElementById("contaVerificada").checked;
+
+      // Verificação com operador lógico E (&&)
+      let compraAutorizada = saldoSuficiente && contaVerificada;
+
+      // Exibição no console
+      console.log("Compra autorizada: " + compraAutorizada);
+
+      // Exibição na página
+      document.getElementById("resultado").innerHTML = `
+        <p><strong>Compra autorizada:</strong> ${compraAutorizada}</p>
+      `;
+    });
+  </script>
+</body>
+</html>
